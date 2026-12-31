@@ -55,3 +55,4 @@ SHIORIにYAYAを使用しています。
 詳しくは以下のページをご覧ください。
 http://lnx.flop.jp/about.html
 
+※シェルは第三者（mkbt様）の素材です。再配布はできません。

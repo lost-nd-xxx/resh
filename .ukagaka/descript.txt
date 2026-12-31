@@ -1,0 +1,12 @@
+//meta info
+type,ghost
+name,その祈りに光あれ
+uuid,bMjU3hjzDzOPcXz1iNg9Nw==
+sakura.name,レーシュ
+kero.name,レーシュ
+has_terms,0
+craftman,ろすえん
+craftmanurl,https://lnx.flop.jp/
+homeurl,https://raw.githubusercontent.com/lost-nd-xxx/resh/main/
+languages,Japanese
+tags,r15,original

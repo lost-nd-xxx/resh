@@ -35,7 +35,7 @@ On_recommendrootbutton.visible
 {
 	<<"
 	配布サイト | http://lnx.flop.jp/ |
-	更新履歴 | http://lost-nd-xxx.hateblo.jp/category/%e3%82%b4%e3%83%bc%e3%82%b9%e3%83%88%e6%9b%b4%e6%96%b0%ef%bc%9a%e3%83%ac%e3%83%bc%e3%82%b7%e3%83%a5 |
+	更新履歴 | https://github.com/lost-nd-xxx/resh/releases |
 	-
 	メールフォーム | http://lnx.flop.jp/form/postmail.html |
 	返信 | http://lost-nd-xxx.hateblo.jp/category/%e3%81%8a%e3%81%b8%e3%82%93%e3%81%98 |

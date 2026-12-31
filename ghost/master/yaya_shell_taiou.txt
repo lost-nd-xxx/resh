@@ -1,0 +1,53 @@
+
+OnTranslate
+{
+	if ( SHIORI3FW.ShellName == 'old_master' )
+	{
+		_talk = reference[0]
+
+		_talk = REPLACE( _talk , '\s[100]' , '\s[0]' )
+		_talk = REPLACE( _talk , '\s[101]' , '\s[1]' )
+		_talk = REPLACE( _talk , '\s[124]' , '\s[2]' )
+		_talk = REPLACE( _talk , '\s[104]' , '\s[3]' )
+		_talk = REPLACE( _talk , '\s[105]' , '\s[4]' )
+		_talk = REPLACE( _talk , '\s[131]' , '\s[5]' )
+		_talk = REPLACE( _talk , '\s[120]' , '\s[6]' )
+		_talk = REPLACE( _talk , '\s[107]' , '\s[7]' )
+		_talk = REPLACE( _talk , '\s[102]' , '\s[8]' )
+		_talk = REPLACE( _talk , '\s[112]' , '\s[9]' )
+		_talk = REPLACE( _talk , '\s[121]' , '\s[20]' )
+		_talk = REPLACE( _talk , '\s[111]' , '\s[21]' )
+		_talk = REPLACE( _talk , '\s[214]' , '\s[22]' )
+		_talk = REPLACE( _talk , '\s[114]' , '\s[23]' )
+		_talk = REPLACE( _talk , '\s[110]' , '\s[24]' )
+		_talk = REPLACE( _talk , '\s[224]' , '\s[25]' )
+		_talk = REPLACE( _talk , '\s[115]' , '\s[60]' )
+		_talk = REPLACE( _talk , '\s[215]' , '\s[61]' )
+
+		_talk = REPLACE( _talk , '\s[300]' , '\s[30]' )
+		_talk = REPLACE( _talk , '\s[405]' , '\s[31]' )
+		_talk = REPLACE( _talk , '\s[306]' , '\s[32]' )
+		_talk = REPLACE( _talk , '\s[304]' , '\s[33]' )
+		_talk = REPLACE( _talk , '\s[314]' , '\s[34]' )
+		_talk = REPLACE( _talk , '\s[322]' , '\s[35]' )
+		_talk = REPLACE( _talk , '\s[320]' , '\s[36]' )
+		_talk = REPLACE( _talk , '\s[307]' , '\s[37]' )
+		_talk = REPLACE( _talk , '\s[354]' , '\s[38]' )
+		_talk = REPLACE( _talk , '\s[340]' , '\s[39]' )
+		_talk = REPLACE( _talk , '\s[325]' , '\s[40]' )
+		_talk = REPLACE( _talk , '\s[425]' , '\s[41]' )
+		_talk = REPLACE( _talk , '\s[417]' , '\s[42]' )
+		_talk = REPLACE( _talk , '\s[457]' , '\s[43]' )
+		_talk = REPLACE( _talk , '\s[322]' , '\s[44]' )
+		_talk = REPLACE( _talk , '\s[447]' , '\s[45]' )
+		_talk = REPLACE( _talk , '\s[445]' , '\s[46]' )
+		_talk = REPLACE( _talk , '\s[444]' , '\s[47]' )
+		_talk = REPLACE( _talk , '\s[310]' , '\s[48]' )
+		_talk = REPLACE( _talk , '\s[302]' , '\s[49]' )
+		_talk = REPLACE( _talk , '\s[352]' , '\s[50]' )
+		_talk = REPLACE( _talk , '\s[312]' , '\s[51]' )
+		_talk = REPLACE( _talk , '\s[313]' , '\s[52]' )
+		
+		_talk
+	}
+}

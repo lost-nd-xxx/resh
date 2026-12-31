@@ -1,0 +1,4 @@
+charset, Shift_JIS
+type,ghost
+name,‚»‚Ì‹F‚è‚ÉŒõ‚ ‚ê
+directory,resh

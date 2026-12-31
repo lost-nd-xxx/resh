@@ -1,0 +1,12 @@
+charset,Shift_JIS
+name,その祈りに光あれ
+type,ghost
+sakura.name,レーシュ
+kero.name,レーシュ
+sstp.allowunspecifiedsend,0
+icon,resh.ico
+shiori,yaya.dll
+craftman,lost_nd_xxx
+craftmanw,ろすえん
+craftmanurl,https://lnx.flop.jp/about.html
+homeurl,https://lnx.flop.jp/ukgk/ghost/resh/

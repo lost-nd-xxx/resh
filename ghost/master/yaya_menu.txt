@@ -1,0 +1,657 @@
+//******************************************************************************
+// あやりりすEX　ゴーストテンプレート
+// メニュー処理辞書
+//******************************************************************************
+
+//REV.20121018-1：＠メニュー追加、＠設定に仕様変更
+
+//------------------------------------------------------------------------------
+//メインメニュー展開
+//------------------------------------------------------------------------------
+OnMenu
+{
+	'\1\s[' + defaultsurface1 + ']\0\s[' + defaultsurface0 + ']'
+	--
+	OnConfigClose
+	--
+	ConfigComment = '≪項目をクリックで変更できます≫'
+	--
+	if ( small_menu_flag == 1 )
+	{
+		"\t\_q\b[2]%(MenuTalk)\n――――――――\n/
+		\_a[Menu_AITALK]%(★)なにか話して\_a\n"
+		--
+		if STRLEN(SHIORI3FW.LastAITalk) > 0 {
+			"\_a[Menu_LASTTALK]%(★)さっきの話を\_a\n"
+		}
+		else{
+			"\f[strike,true]%(★)さっきの話を\f[strike,default]\n"
+		}
+		--
+		CallAikata
+		--
+		CallOshiete
+		--
+		"\n\n[half]\_a[OnConfigMenu]%(★)各種手続き\_a\n\n[half]/
+		\__q[script:\e][close]\__q/
+		\_q"
+	}
+	else
+	{
+		"\t\_q\n――――――――――――――――――――――――\n\n[half]/
+		%(MenuItemHalf( 'なにか話して' , 'Menu_AITALK' ))"
+		--
+		if STRLEN(SHIORI3FW.LastAITalk) > 0 {
+			"%(MenuItemHalf( 'さっきの話を' , 'Menu_LASTTALK' ))\n\n[half]"
+		}
+		else{
+			"\f[strike,true]%(★)さっきの話を\f[strike,default]\n\n[half]"
+		}
+		--
+		CallAikata
+		--
+		CallOshiete
+		--
+		"\_l[0,0]\n\n\n\n\n\n\n\n\n/
+		%(MenuItemHalf( '各種手続き' , 'OnConfigMenu' ))/
+		\__q[script:\e]%(ARRANGETEXT( '[close]' , 24 , 'right' ))\__q/
+		\_q\_l[0,0]%(MenuTalk)"
+	}
+}
+
+CallAikata
+{
+	if ( 進行フラグ1 == 1 )
+	{
+		if ( talkposition == 1 )
+		{
+			_t = GETTIME()
+			
+			if ( _t[7]%2 == 1 )//１日毎に会える
+			{
+				if ( small_menu_flag == 1 )
+				{
+					"\_a[ChangeAikata]%(★)もう一人に会う\_a\n"
+				}
+				else
+				{
+					"%(MenuItemHalf( 'もう一人に会う' , 'ChangeAikata' ))\n"
+				}
+			}
+			else
+			{
+				"\f[strike,true]%(★)もう一人に会う\f[strike,default]\n"
+			}
+		}
+		elseif ( talkposition == 3 )
+		{
+			if ( mode3不可避 != 1 )
+			{
+				if ( small_menu_flag == 1 )
+				{
+					"\_a[ChangeAikata]%(★)もう一人に会う\_a\n"
+				}
+				else
+				{
+					"%(MenuItemHalf( 'もう一人に会う' , 'ChangeAikata' ))\n"
+				}
+			}
+			elseif ( mode3不可避 == 1 )
+			{
+				"\f[strike,true]%(★)もう一人に会う\f[strike,default]\n"
+			}
+		}
+	}
+}
+
+ChangeAikata
+{
+	if ( talkposition == 1 )
+	{
+		//BからAへ
+		talkposition = 3
+		defaultsurface0 = 340
+		defaultsurface1 = 10
+		ERASEVAR( 'SHIORI3FW.LastAITalk' , 'CHAIN.Script' )
+		
+		if  ( ISVAR( 'ハイパータッチタイム中' ) == 1 )
+		{
+			<<"
+			れ２４５：…………。\x
+			れ３５２：\c……キラーパスだな、おい。
+			">>
+		}
+		else
+		{
+			<<"
+			れ１３１：ではまた。\x
+			れ３５２：\c……はーい、ご指名入りました。
+			">>
+		}
+	}
+	elseif ( talkposition == 3 )
+	{
+		//AからBへ
+		talkposition = 1
+		defaultsurface0 = 101
+		defaultsurface1 = 10
+		ERASEVAR( 'SHIORI3FW.LastAITalk' , 'CHAIN.Script' )
+		
+		<<"
+		れ３０２：んじゃね。\x
+		れ１３１：\c……はい、私はここに。
+		">>
+	}
+}
+
+CallOshiete
+{
+	if ( 進行フラグ1 == 1 )
+	{
+		if ( talkposition == 3 )
+		{
+			OshieteComment = '\s[300]「教えてレーシュさん！」、はっじまっるよー。'
+			"\n[half]\_a[OshieteMenu]%(★)教えてレーシュさん！\_a\n"
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
+//設定メニュー展開
+//------------------------------------------------------------------------------
+
+OnConfigMenu
+{
+	'\1\s[' + defaultsurface1 + ']\0\s[' + defaultsurface0 + ']'
+	--
+	if ( small_menu_flag == 1 )
+	{
+		"\t\_q\b[2]"
+		--
+		//コメント用変数に何か入っていたら表示
+		if ( ISVAR('ConfigComment') != 0 )
+		{
+			ConfigComment
+			ERASEVAR('ConfigComment')
+		}
+		--
+		"\n――――――――\n/
+		%(★)トークインターバル\n/
+		%(NowTalkIntarvalShow)\n\n[half]/
+		%(★)ユーザ呼称\n/
+		\_a[Menu_TELLNAME]%(ユーザ名前)\_a%(NowKeisyoShow)\n\n[half]/
+		%(★)メニュー横幅\n/
+		\_a[Menu_SmallMenuSelect]%(SmallMenuFlagShow)\_a\n\n[half]/
+		\__q[OnMenu][back]\__q\__q[OnConfigClose][close]\__q\_q"
+
+	}
+	else
+	{
+		"\t\_q\n――――――――――――――――――――――――\n\n[half]/
+		%(MenuItemHalf( 'トークインターバル' ,,,0))/
+		%(NowTalkIntarvalShow)\n\n[half]/
+		%(MenuItemHalf( 'ユーザ呼称' ,,,0))/
+		\_a[Menu_TELLNAME]%(ユーザ名前)\_a%(NowKeisyoShow)\n\n[half]/
+		%(MenuItemHalf( 'メニュー横幅' ,,,0))/
+		\_a[Menu_SmallMenuSelect]%(SmallMenuFlagShow)\_a\n\n[half]/
+		\n\n/
+		\__q[OnMenu]%(ARRANGETEXT( '[back]' , 24 ))\__q\__q[OnConfigClose]%(ARRANGETEXT( '[close]' , 24 , 'right' ))\__q/
+		\_q\_l[0,0]"
+		--
+		//コメント用変数に何か入っていたら表示
+		if ( ISVAR('ConfigComment') != 0 )
+		{
+			ConfigComment
+			ERASEVAR('ConfigComment')
+		}
+	}
+}
+
+OnConfigClose
+{
+	if ( ISVAR('ユーザー入力中') == 1 )
+	{
+		"\![close,inputbox,%(ユーザー入力中)]"
+		ERASEVAR('ユーザー入力中')
+	}
+}
+
+//******************************************************************************
+//各項目の処理内容
+//******************************************************************************
+
+//---- メインメニューの上のひとこと（今は現在日時を表示）
+MenuTalk
+{
+	_month = "%month"
+	_day = "%day"
+	_hour = "%hour"
+	_minute = "%minute"
+	
+	STRFORM( "$02d\/$02d $02d\:$02d" , _month , _day , _hour , _minute )
+}
+
+//---- 何か話して
+Menu_AITALK
+{
+	if ( ISVAR('ハイパータッチタイム中') == 1 )
+	{
+		CallTalk('触られトーク')
+	}
+	else
+	{
+		CallTalk('話す前置き')
+		--
+		//---- 明示的にAIトーク開始を指示
+		"\x\![raise,OnAITalk]"
+	}
+}
+
+話す前置きMode1
+{
+	"\0\s[111]そうですね…\w5…\w5。"
+	"\0\s[111]では…\w5…\w5。"
+	"\0\s[111]ええと…\w5…\w5。"
+}
+話す前置きMode2
+{
+	"\0\s[110]そうですね…\w5…\w5。"
+	"\0\s[110]では…\w5…\w5。"
+	"\0\s[110]ええと…\w5…\w5。"
+}
+話す前置きMode3
+{
+	"\0\s[340]なにか、\w5ねー…\w5…"
+	"\0\s[340]んー…\w5…"
+	"\0\s[340]にゃー…\w5…"
+}
+話す前置きMode4
+{
+	"\0\s[312]そうですね…\w5…\w5。"
+	"\0\s[312]では…\w5…\w5。"
+	"\0\s[312]ええと…\w5…\w5。"
+}
+
+//---- さっきの話は
+Menu_LASTTALK
+{
+	//前のトークになにかある(＝文字列の長さが0ではない）時はそれを喋る
+	if ( STRLEN('SHIORI3FW.LastAITalk') > 0 )
+	{
+		if ( ISVAR('ハイパータッチタイム中') == 1 )
+		{
+			CallTalk( '触られて前のトークを思い出せない' )
+		}
+		else
+		{
+			SHIORI3FW.LastAITalk
+		}
+	}
+	elseif ( talkposition == 3 )
+	{
+		<<"
+		れ３００：私なんか言ったっけ？\x\![raise,OnMenu]
+		">>
+	}
+	else
+	{
+		<<"
+		れ１００：まだ何も話していませんね。\x\![raise,OnMenu]
+		">>
+	}
+}
+
+//---- トーク頻度の調整 ----
+NowTalkIntarvalShow
+{
+	_s = aitalkinterval + 'sec'
+	'\_a[MenuTalkInterval]' + _s + '\_a'
+}
+
+MenuTalkInterval
+{
+	OnConfigClose
+	--
+	_ti_old = aitalkinterval / 60
+	ユーザー入力中 = 'OnMenuTalkIntervalSet'
+	
+	//普通に表示
+	"\![open,sliderinput,OnMenuTalkIntervalSet,-1,%(_ti_old),0,10]\0\_q≪発話の間隔を設定してください≫\n≪数字の単位は分です≫\n≪ゼロで自動発話しません≫\_q"
+	--
+	//バルーンが閉じられたらコメントを変数にぶちこみつつコンフィグメニューに戻る
+	"\x\![raise,OnMenuTalkIntervalSetCancel]"
+}
+
+OnMenuTalkIntervalSetCancel
+{
+	ConfigComment = '≪発話頻度の調整がキャンセルされました≫'
+	OnConfigClose
+	--
+	OnConfigMenu
+}
+
+OnMenuTalkIntervalSet
+{
+	aitalkinterval = reference[0] * 60
+	ConfigComment = TalkIntervalSetComment
+	ERASEVAR('ユーザー入力中')
+	
+	OnConfigMenu
+}
+
+TalkIntervalSetComment
+{
+	_ti = aitalkinterval / 60
+	if aitalkinterval == 0
+	{
+	'≪自発的に話しません≫'
+	}
+	else
+	{
+	"≪%(_ti)分ごとに発話します≫"
+	}
+}
+
+//---- 名前覚えて ----
+Menu_TELLNAME
+{
+	OnConfigClose
+	--
+	ユーザー入力中 = 'OnUserNameSet'
+	ConfigComment = '≪呼称を設定してください≫'
+	"\![open,inputbox,OnUserNameSet,-1,%(ユーザ名前)]"
+	--
+	OnConfigMenu
+}
+
+OnUserNameSetCancel
+{
+	ConfigComment = '≪呼称の設定がキャンセルされました≫'
+	OnConfigClose
+	--
+	OnConfigMenu
+}
+
+OnUserNameSet
+{
+	ユーザ名前 = さくらスクリプト無効化(reference[0])
+	
+	if ( STRLEN(ユーザ名前) > 0 )
+	{
+		username = ユーザ名前 + ユーザ設定敬称
+		ConfigComment = "≪呼称を「%(username)」に設定しました≫"
+		OnConfigMenu
+	}
+	else
+	{
+		ユーザ名前 = 名前入力初期
+		username = ユーザ名前 + ユーザ設定敬称
+		ConfigComment = "≪呼称を「%(username)」に設定しました≫"
+		OnConfigMenu
+	}
+	
+	ERASEVAR('ユーザー入力中')
+}
+
+
+//---- 名前敬称設定 ----
+
+NowKeisyoShow
+{
+	if ( STRLEN(ユーザ設定敬称) > 0 )
+	{
+		"\_a[Menu_TELLKeisyo]%(ユーザ設定敬称)\_a"
+	}
+	else
+	{
+		"／\_a[Menu_TELLKeisyo]敬称設定\_a"
+	}
+}
+
+Menu_TELLKeisyo
+{
+	OnConfigClose
+	--
+	ユーザー入力中 = 'OnKeisyoSet'
+	ConfigComment = '≪名前以外の敬称などはこちらへ≫'
+	"\![open,inputbox,OnKeisyoSet,-1,%(ユーザ設定敬称)]"
+	--
+	OnConfigMenu
+}
+
+OnKeisyoSetCancel
+{
+	ConfigComment = '≪敬称の設定がキャンセルされました≫'
+	OnConfigClose
+	--
+	OnConfigMenu
+}
+
+OnKeisyoSet
+{
+	ユーザ設定敬称 = さくらスクリプト無効化(reference[0])
+	username = ユーザ名前 + ユーザ設定敬称
+	
+	if ( STRLEN(ユーザ設定敬称) > 0 )
+	{
+		ConfigComment = "≪敬称を「%(ユーザ設定敬称)」に設定しました≫"
+	}
+	else
+	{
+		ConfigComment = "≪敬称を無しに設定しました≫"
+	}
+	
+	ERASEVAR('ユーザー入力中')
+	
+	OnConfigMenu
+}
+
+//---- スモールメニューフラグ
+
+SmallMenuFlagShow
+{
+	if ( ISVAR('small_menu_flag')==0 )
+	{
+		small_menu_flag = 0
+	}
+	else
+	{
+	}
+	--
+	if ( small_menu_flag == 1 )
+	{
+		"小さめ"
+	}
+	else
+	{
+		"通常"
+	}
+}
+
+Menu_SmallMenuSelect
+{
+	if ( small_menu_flag == 1 )
+	{
+		small_menu_flag = 0
+		ConfigComment = "≪メニュー横幅を通常にしました≫"
+	}
+	else
+	{
+		small_menu_flag = 1
+		ConfigComment = "≪メニュー横幅を小さめにしました≫"
+	}
+	
+	OnConfigMenu
+}
+
+//---- バルーンツールチップの内容
+
+バルーンツールチップMenu_TELLNAME{
+	'名前'
+}
+バルーンツールチップMenu_TELLKeisyo{
+	if (STRLEN(ユーザ設定敬称) > 0 )
+	{
+		'敬称'
+	}
+}
+
+
+//---- 整形まわり
+//SSTPマーカーの横幅取得とかめどい　→　しない
+
+//あやりりすの＠メニュー　的な
+MenuItemFull
+{
+	_menutitle = _argv[0]
+	_menujump = _argv[1]
+	_menutitle = SHIORI3FW.MakeJustText( "%(_menutitle)" , 46 )
+	"\_a[%(_menujump)]%(★)%(_menutitle)\_a"
+}
+//＠メニュー右寄せ
+MenuItemFullR
+{
+	_menulabel = _argv[0]
+	_menujump = _argv[1]
+	if ( ISVAR('_argv[2]') == 0 )
+		{
+		_menumarker = '  '
+		}
+	else
+		{
+		_menumarker = "%(★)"
+		}
+	_menutitle = ARRANGETEXT( "%(_menulabel)" , 46 , right )
+	_menuspace = REPLACE( "%(_menutitle)" , "%(_menulabel)" , '' )
+	"\_a[%(_menujump)]%(_menuspace)%(_menumarker)%(_menulabel)\_a"
+}
+
+//あやりりすの＠半分メニュー　的な
+//引数　０：ラベル　１：ジャンプ先名　２：★つかわない　３：とぶ
+MenuItemHalf
+{
+	_menutitle = _argv[0]
+	_menujump = _argv[1]
+	_menumarker = MenuMark( _argv[2] )
+	if ( _argv[3] == 0 )
+	{
+		_menutitle = _menumarker + SHIORI3FW.MakeJustText( "%(_menutitle)" , 22 )
+		_menutitle
+	}
+	else
+	{
+		_menutitle = SHIORI3FW.MakeJustText( "%(_menutitle)" , 22 )
+		"\_a[%(_menujump)]%(_menumarker)%(_menutitle)\_a"
+	}
+}
+
+MenuMark
+{
+	_f = _argv[0]
+	if ( STRLEN( _f ) > 0 )
+	{
+		if ( _f == '0' )
+		{
+			return
+		}
+		elseif ( _f == '2' )
+		{
+			'　'
+		}
+		else
+		{
+			★
+		}
+	}
+	else
+	{
+		★
+	}
+}
+
+//＠半分メニュー右寄せ
+MenuItemHalfR
+{
+	_menulabel = _argv[0]
+	_menujump = _argv[1]
+	_menumarker = MenuMark( _argv[2] )
+	
+	_menutitle = ARRANGETEXT( "%(_menulabel)" , 22 , right )
+	_menuspace = REPLACE( "%(_menutitle)" , "%(_menulabel)" , '' )
+	
+	if ( argv[3] == 1 )
+	{
+		
+		"%(_menuspace)%(_menumarker)%(_menulabel)"
+	}
+	else
+	{
+		"\_a[%(_menujump)]%(_menuspace)%(_menumarker)%(_menulabel)\_a"
+	}
+}
+
+//マーカーをベースウェアによって判定　……するのやめよう
+★
+{
+	'◆'
+/*
+	case basewarenameex {
+		when "SSP" {
+			"\![*]"
+			}
+		when "embryo" {
+			"\![*]"
+			}
+		others {
+			"・"
+			}
+		}
+*/
+}
+
+//ayawikiより
+ARRANGETEXT
+{
+ _sb=TOINT(_argv[1])
+ _bytes=(GETSTRBYTES(_argv[0],0))
+ _set = _argv[2]
+    if _bytes < _sb {
+    // 半角空白で埋める
+    _space=(_sb-_bytes)
+    _val=_argv[0]
+    _lp=1
+        while _lp <= _space {
+        	if _set == 'right' {
+        	_val=' '+_val
+        	}
+        	else {
+        	_val=_val+' '
+        	}
+        _lp++
+        }
+    _val
+    }
+    elseif _bytes > _sb {
+    // 越えていれば削る
+    _leng=_sb
+    _loop=0
+    _text=_argv[0]
+    _byte=0
+    _c=''
+        while _byte<_leng {
+            _sub=(SUBSTR((_text),(_loop),1))
+            _c=_c+_sub
+            _byte=(GETSTRBYTES(_c,0))
+            _loop++
+                if _loop>200 {break}
+        }
+    _re=RE_GREP(_c,'.$')
+    _re=RE_GETSTR
+            if (GETSTRBYTES((_c),0))>_leng {
+                _c=' '+(RE_REPLACE(_c,'.$',''))
+                _c
+            }
+            else {_c}
+    }
+    else {_argv[0]}
+}

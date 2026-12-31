@@ -1,0 +1,1 @@
+http://emily.shillest.net/specwiki/index.php?%E3%83%9E%E3%82%AD%2F%E5%88%B6%E4%BD%9C%E6%89%8B%E9%A0%86#gb57156d

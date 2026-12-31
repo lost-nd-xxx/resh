@@ -1,4 +1,4 @@
-charset, Shift_JIS
+charset, UTF-8
 type,ghost
-name,‚»‚Ì‹F‚è‚ÉŒõ‚ ‚ê
+name,ãã®ç¥ˆã‚Šã«å…‰ã‚ã‚Œ
 directory,resh
